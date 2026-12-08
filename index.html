@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIT TV 90</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:#2b1d12;background:radial-gradient(circle at 50% 20%,#4a3322,#1a110a);display:flex;flex-direction:column;align-items:center;padding:8px 0 30px;font-family:Arial,sans-serif;color:#eee}
+.antena{position:relative;width:200px;height:90px;margin-bottom:-6px;flex:none}
+.antena i{position:absolute;bottom:0;left:50%;width:4px;height:120px;background:linear-gradient(#ddd,#888);transform-origin:bottom center;border-radius:2px}
+.antena i:nth-child(1){transform:rotate(-35deg)}.antena i:nth-child(2){transform:rotate(35deg)}
+.antena b{position:absolute;bottom:-6px;left:50%;margin-left:-22px;width:44px;height:16px;background:#222;border-radius:50% 50% 0 0}
+.tv{width:96vw;max-width:640px;background:linear-gradient(145deg,#6b4a2f,#3b2716);border-radius:28px;padding:14px;box-shadow:0 20px 40px #000a,inset 0 2px 4px #fff3;display:flex;flex-direction:column;gap:12px}
+.tela-wrap{background:#000;border-radius:40px/32px;padding:10px;box-shadow:inset 0 0 20px #000}
+.tela{position:relative;width:100%;aspect-ratio:4/3;border-radius:36px/28px;overflow:hidden;background:#000;animation:flick 5s infinite}
+.tela iframe,.tela .chiado{position:absolute;inset:0;width:100%;height:100%;border:0}
+.chiado{background:#222;display:none;z-index:3}
+.tela::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;background:repeating-linear-gradient(#0000 0 2px,#0004 2px 3px);box-shadow:inset 0 0 60px #000c;border-radius:inherit}
+@keyframes flick{0%,100%{filter:none}48%{filter:brightness(1.05)}50%{filter:brightness(.95) contrast(1.05)}}
+.tela.lig{animation:crton .7s ease-out}
+.tela.des{animation:croff .45s ease-in forwards}
+@keyframes crton{0%{transform:scale(1,.005);filter:brightness(6)}40%{transform:scale(1,.01)}100%{transform:scale(1,1);filter:none}}
+@keyframes croff{0%{transform:scale(1,1)}60%{transform:scale(1,.01);filter:brightness(5)}100%{transform:scale(0,.005)}}
+.osd{position:absolute;top:8px;right:14px;z-index:5;font:bold 20px monospace;color:#3f3;text-shadow:0 0 6px #0f0,2px 2px #000;display:none;text-align:right;max-width:90%}
+.desligada{position:absolute;inset:0;background:#000;z-index:6}
+.semsinal{position:absolute;inset:0;z-index:2;display:none;align-items:center;justify-content:center;text-align:center;font:bold 15px monospace;background:linear-gradient(90deg,#ccc 0 14.3%,#cc0 0 28.6%,#0cc 0 42.9%,#0c0 0 57.2%,#c0c 0 71.5%,#c00 0 85.8%,#00c 0)}
+.semsinal span{background:#000c;color:#fff;padding:8px 12px;border-radius:6px;max-width:85%}
+.painel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:#2a1b0e;border-radius:16px;padding:10px;box-shadow:inset 0 0 10px #000}
+.painel button{min-width:52px;height:42px;padding:0 10px;border:0;border-radius:10px;background:linear-gradient(#999,#555);color:#fff;font-weight:bold;font-size:14px;box-shadow:0 3px 0 #222}
+.painel button:active{transform:translateY(3px);box-shadow:none}
+.painel .power{background:linear-gradient(#e55,#a22)}
+.led{width:10px;height:10px;border-radius:50%;background:#400}.led.on{background:#f33;box-shadow:0 0 8px #f00}
+.menu{position:absolute;inset:0;z-index:7;background:#000e;color:#fff;display:none;flex-direction:column;padding:10px;gap:4px;font-family:monospace;overflow:auto}
+.menu h3{margin:0 0 4px;color:#3f3;font-size:14px}
+.menu button{background:#113;border:2px solid #3f3;color:#3f3;padding:6px;font:inherit;font-size:13px;text-align:left;flex:none}
+.menu button.sel{background:#3f3;color:#000}
+.base{width:70%;max-width:420px;height:12px;background:#1a110a;border-radius:0 0 10px 10px}
+.ctrl,.abas,section{width:96vw;max-width:640px;margin-top:12px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#1a110a;border-radius:12px;padding:10px}
+.relogio{font:bold 28px monospace;color:#3f3;text-shadow:0 0 6px #0f0;background:#020;padding:2px 10px;border-radius:6px}
+.ctrl label{font-size:12px;display:flex;flex-direction:column;gap:2px}
+select,input,.ctrl button,.btn{font-size:15px;padding:8px;border-radius:8px;border:1px solid #6b4a2f;background:#2a1b0e;color:#fff}
+.abas{display:flex;gap:6px}.abas button{flex:1;padding:10px;font-weight:bold;border:0;border-radius:10px 10px 0 0;background:#3b2716;color:#ccc}.abas button.sel{background:#6b4a2f;color:#fff}
+section{background:#1a110a;border-radius:0 0 12px 12px;padding:10px;margin-top:0}
+.card{background:#2a1b0e;border-radius:10px;padding:10px;margin-bottom:8px;font-size:14px;line-height:1.35}
+.agora{border:2px solid #3f3;background:#031}.agora h4{margin:0 0 4px;color:#3f3;font:bold 16px monospace}
+.card small{display:block;color:#9c9;font:11px monospace}
+.tag{display:inline-block;font:bold 10px monospace;background:#a60;color:#fff;border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:middle}
+.aviso{background:#620;color:#fd8;font:bold 12px monospace;padding:6px;border-radius:6px;margin-bottom:8px}
+.lista{max-height:46vh;overflow:auto;border-top:1px solid #4a3322}
+.lista div{padding:7px 4px;border-bottom:1px solid #2a1b0e;font-size:14px;cursor:pointer}
+.lista div.at{background:#031;color:#3f3;font-weight:bold}
+.lista b{font-family:monospace;margin-right:6px}
+a.btn{display:block;text-decoration:none;margin:5px 0;color:#9cf}
+.fila div{display:flex;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid #2a1b0e;font-size:14px}
+.fila div span{flex:1}
+.mini{padding:6px 10px!important}
+input{width:100%;margin:4px 0}
+</style>
+</head>
+<body>
+<div class="antena"><i></i><i></i><b></b></div>
+<div class="tv">
+ <div class="tela-wrap">
+  <div class="tela" id="tela">
+   <div class="desligada" id="off"></div>
+   <div class="semsinal" id="sem"><span id="semt">SEM VÍDEO VERIFICADO NESTE CANAL<br>Veja a aba VÍDEOS</span></div>
+   <canvas class="chiado" id="chiado"></canvas>
+   <div class="osd" id="osd"></div>
+   <div class="menu" id="menu"></div>
+  </div>
+ </div>
+ <div class="painel">
+  <div class="led" id="led"></div>
+  <button class="power" id="bPower">LIGA</button>
+  <button id="bVolMenos">VOL -</button><button id="bVolMais">VOL +</button>
+  <button id="bCanalMenos">CH -</button><button id="bCanalMais">CH +</button>
+  <button id="bMenu">MENU</button>
+ </div>
+</div>
+<div class="base"></div>
+
+<div class="ctrl">
+ <div class="relogio" id="relogio">00:00:00</div>
+ <button id="bHora">TEMPO REAL</button><input type="time" id="hman" style="display:none;width:auto">
+ <label>Ano<select id="selAno"></select></label>
+ <label>Dia<select id="selDia"></select></label>
+</div>
+<div class="abas"><button id="aG" class="sel">GRADE</button><button id="aV">VÍDEOS</button></div>
+<section id="pg"></section>
+<section id="pv" style="display:none"></section>
+
+<script>
+// ====== DADOS ======
+// Aviso: nenhuma grade histórica documentada foi incluída. Os horários abaixo são MODELOS ESTIMADOS.
+// Tags: 0 = período conhecido (conferir fonte) | 1 = período a conferir | 2 = programa genérico
+const p=(n,a=1990,b=2000,f=2)=>({n,a,b,f});
+const E=[
+{id:'globo',n:'TV Globo',fb:'Programação variada',
+ P:{cor:p('Corujão (filmes e séries)'),var:p('Programação de variedades'),xou:p('Xou da Xuxa',1990,1992,0),xp:p('Xuxa Park',1994,1998,0),col:p('TV Colosso',1993,1996,0),ang:p('Angel Mix',1996,2000,0),glo:p('TV Globinho',2000,2000,0),jh:p('Jornal Hoje',1990,2000,0),va:p('Vale a Pena Ver de Novo',1990,2000,0),se:p('Sessão da Tarde',1990,2000,0),nov:p('Novela (faixa das 18h / 19h / 20h)'),jn:p('Jornal Nacional',1990,2000,0),ge:p('Globo Esporte',1990,2000,0),fa:p('Domingão do Faustão',1990,2000,0),fan:p('Fantástico',1990,2000,0),fil:p('Filme ou seriado da noite')},
+ T:{sem:'00:00 cor;05:30 var;07:30 xou|col|glo|ang;09:00 var;12:00 jh;14:00 va;15:30 se;17:30 nov;19:00 nov;20:00 jn;20:45 nov;22:00 fil;23:30 cor',
+    sab:'00:00 cor;07:00 xou|xp|col|glo|ang;10:00 var;12:30 ge;14:00 se;16:00 fil;19:00 nov;20:00 jn;21:00 fil;23:30 cor',
+    dom:'00:00 cor;06:00 var;08:00 var;12:00 var;15:30 fa;19:00 var;20:30 fan;23:00 fil'},
+ q:[{t:'p',id:'PL14UCaUwr-urEElOPrwBgYroY4asL9Y9O',tit:'Playlist TV Globinho (KIT original)'}]},
+{id:'sbt',n:'SBT',fb:'Programação variada',
+ P:{ser:p('Séries e filmes'),des:p('Desenhos e séries infantis'),var:p('Programação de variedades'),jor:p('Telejornal'),ch:p('Chaves',1990,2000,0),cp:p('Chapolin',1990,2000,0),cruj:p('TV CRUJ (Disney Club)',1997,2000,1),bdc:p('Bom Dia & Cia',1994,2000,0),cal:p('Show de Calouros',1990,2000,1),pss:p('Programa Silvio Santos',1990,2000,0),dl:p('Domingo Legal',1993,2000,0),cin:p('Cinema em Casa',1990,2000,1),aq:p('Aqui Agora',1991,1997,0),rat:p('Programa do Ratinho',1998,2000,1)},
+ T:{sem:'00:00 ser;06:00 des;08:00 bdc|des;10:00 var;12:00 ch;12:30 cp;14:00 ser;16:00 cruj|des;18:00 aq|jor;19:30 rat|var;21:00 cin|ser;23:30 ser',
+    sab:'00:00 ser;07:00 des;10:00 var;12:00 ch;12:30 cp;14:00 ser;16:00 cruj|des;19:00 var;21:00 cin|ser;23:30 ser',
+    dom:'00:00 ser;07:00 des;10:00 var;12:00 cal|var;14:00 dl|var;16:30 pss;21:00 cin|ser;23:30 ser'},q:[]},
+{id:'record',n:'TV Record',fb:'Programação variada',
+ P:{ser:p('Séries e filmes'),igr:p('Programação religiosa'),inf:p('Desenhos e programação infantil'),aud:p('Programa de auditório'),jor:p('Jornalismo')},
+ T:{sem:'00:00 ser;05:00 igr;07:00 inf;09:00 aud;12:00 jor;13:00 aud;15:00 ser;17:00 inf;19:00 jor;20:00 ser;22:00 aud;23:30 ser',
+    sab:'00:00 ser;06:00 igr;08:00 inf;11:00 aud;14:00 ser;17:00 aud;20:00 jor;21:00 ser;23:30 ser',
+    dom:'00:00 ser;06:00 igr;09:00 inf;12:00 aud;16:00 aud;19:00 jor;20:00 ser;23:30 ser'},q:[]},
+{id:'band',n:'TV Bandeirantes (Band)',fb:'Programação variada',
+ P:{fil:p('Filmes e séries'),jor:p('Jornalismo'),des:p('Desenhos e programação infantil'),ent:p('Programas de entretenimento'),mus:p('Programas musicais'),esp:p('Esportes')},
+ T:{sem:'00:00 fil;05:30 jor;07:00 des;09:00 ent;12:00 esp;13:30 ent;15:00 mus;16:30 des;18:00 ent;19:30 jor;21:00 fil;22:30 esp;23:30 mus',
+    sab:'00:00 fil;07:00 des;10:00 mus;12:00 esp;15:00 ent;18:00 mus;20:00 jor;21:00 fil;23:30 mus',
+    dom:'00:00 fil;07:00 des;10:00 ent;13:00 esp;17:00 ent;20:00 jor;21:00 esp;23:30 fil'},q:[]},
+{id:'gazeta',n:'TV Gazeta',fb:'Programação variada',
+ P:{fil:p('Filmes e séries'),edu:p('Programação educativa e cultural'),mul:p('Programas de variedades'),car:p('Desenhos'),jor:p('Jornalismo'),mus:p('Programas musicais')},
+ T:{sem:'00:00 fil;06:00 edu;08:00 mul;11:00 car;12:00 jor;13:00 mul;15:00 fil;17:00 car;19:00 jor;20:00 mus;22:00 fil',
+    sab:'00:00 fil;07:00 car;10:00 mul;13:00 fil;17:00 mus;20:00 jor;21:00 fil',
+    dom:'00:00 fil;07:00 edu;10:00 mul;13:00 fil;17:00 mus;20:00 jor;21:00 fil'},q:[]},
+{id:'mtv',n:'MTV Brasil',fb:'Clipes e VJs',
+ P:{clip:p('Clipes e VJs'),disk:p('Disk MTV',1990,2000,1),gas:p('Gás Total',1990,2000,1),fur:p('Fúria MTV',1990,2000,1),lb:p('Lado B',1990,2000,1),t20:p('Top 20',1990,2000,1)},
+ T:{sem:'00:00 clip;07:00 clip;12:00 disk;13:00 clip;16:00 t20;18:00 gas;20:00 lb;22:00 fur;23:00 clip',
+    sab:'00:00 clip;08:00 clip;12:00 disk;15:00 t20;18:00 gas;21:00 lb;23:00 fur',
+    dom:'00:00 clip;08:00 clip;12:00 disk;15:00 t20;18:00 gas;21:00 lb;23:00 clip'},q:[]},
+{id:'cultura',n:'TV Cultura',fb:'Programação infantil e educativa',
+ P:{inf:p('Programação infantil e educativa'),edu:p('Programação educativa (telecursos)'),cul:p('Programas culturais e documentários'),jor:p('Jornalismo'),mus:p('Programas musicais'),cas:p('Castelo Rá-Tim-Bum',1994,1997,0),rtb:p('Rá-Tim-Bum',1990,1995,1),lua:p('Mundo da Lua',1991,1992,1),coc:p('Cocoricó',1996,2000,0)},
+ T:{sem:'00:00 cul;06:00 edu;08:00 rtb|inf;09:00 cas|lua|coc|inf;12:00 inf;14:00 edu;17:00 cas|coc|rtb|inf;18:30 inf;19:00 jor;20:00 cul;22:00 mus',
+    sab:'00:00 cul;07:00 rtb|inf;09:00 cas|lua|coc|inf;12:00 inf;15:00 cul;20:00 mus;22:00 cul',
+    dom:'00:00 cul;07:00 rtb|inf;09:00 cas|lua|coc|inf;12:00 cul;17:00 inf;20:00 mus;22:00 cul'},q:[]},
+{id:'manchete',n:'Rede Manchete',fb:'Programação variada',
+ P:{ser:p('Séries e filmes'),ent:p('Programas de entretenimento'),jor:p('Jornalismo'),nov:p('Novela'),pan:p('Pantanal',1990,1990,0),cc:p('Clube da Criança',1990,1998,1),inf:p('Programação infantil')},
+ T:{sem:'00:00 ser;06:00 inf;08:00 cc|inf;10:00 ent;12:00 jor;13:00 ent;15:00 ser;17:00 inf;19:00 pan|nov;21:00 ser;22:00 jor;23:00 ent',
+    sab:'00:00 ser;07:00 cc|inf;10:00 ent;13:00 ser;17:00 ent;20:00 pan|nov;21:00 ser;23:00 ent',
+    dom:'00:00 ser;07:00 cc|inf;10:00 ent;13:00 ser;17:00 ent;20:00 jor;21:00 ser;23:00 ent'},q:[]}
+];
+// Canais originais do KIT (playlists mantidas)
+const ORIG=[["Comerciais 90","PLJ1gU0rQTLGVHzHdcqQmQUrvYAha4qTx5"],["Aberturas Desenhos","PLFDavjJyxRhZ4DpT61_9ZVGzL4wr6bxjy"],["TV Globinho","PL14UCaUwr-urEElOPrwBgYroY4asL9Y9O"],["Comerciais Antigos","PL2uczXa8NGDDsP7rSv0cS3ACOp8D3qJPL"],["Desenhos Antigos","PLC1N5UcKTwIJiSjlIW9OJFhbmN7N_UWTo"]];
+const C=E.concat(ORIG.map((o,i)=>({id:'kit'+i,n:'KIT · '+o[0],kit:1,q:[{t:'p',id:o[1],tit:o[0]}]})));
+const DIAS=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+const TAG=['','PERÍODO A CONFERIR','GENÉRICO','SEM REGISTRO NESTE ANO'];
+
+// ====== ESTADO ======
+const $=id=>document.getElementById(id);
+let S={canal:0,ano:1995,dia:new Date().getDay(),vol:60,usr:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem('kitTv90')||'{}'))}catch(e){}
+if(!(S.canal>=0&&S.canal<C.length))S.canal=0;
+const salva=()=>{try{localStorage.setItem('kitTv90',JSON.stringify(S))}catch(e){}};
+let ligada=false,player=null,pronto=false,qi=0,manual=false,busca=null,aba='g';
+const tela=$('tela'),osd=$('osd'),off=$('off'),led=$('led'),menu=$('menu'),chiado=$('chiado'),sem=$('sem');
+
+// ====== GRADE ======
+const hm=m=>{m=((m%1440)+1440)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+function slots(c){
+ const d=S.dia===0?'dom':S.dia===6?'sab':'sem';
+ return c.T[d].split(';').map(x=>{
+  const [h,k]=x.split(' '),[H,M]=h.split(':'),s=+H*60+ +M;
+  for(const kk of k.split('|')){const q=c.P[kk];if(q&&S.ano>=q.a&&S.ano<=q.b)return{s,n:q.n,f:q.f}}
+  return{s,n:c.fb,f:3};
+ });
+}
+function agora(){if(manual&&$('hman').value){const[a,b]=$('hman').value.split(':');return +a*60+ +b}const d=new Date();return d.getHours()*60+d.getMinutes()}
+const tg=f=>TAG[f]?'<span class="tag">'+TAG[f]+'</span>':'';
+function atual(c){const L=slots(c),m=agora();let i=0;L.forEach((x,k)=>{if(x.s<=m)i=k});return{L,i}}
+function renderGrade(){
+ const c=C[S.canal],el=$('pg');
+ if(c.kit){el.innerHTML='<div class="card">Canal de playlist do KIT original, sem grade de programação. Use as emissoras (CH 1 a '+E.length+') para consultar a grade.</div>';return}
+ const{L,i}=atual(c),n=L.length,end=k=>L[(k+1)%n].s;
+ const r=(k,lab,cl)=>{const x=L[(k+n)%n];return'<div class="card '+cl+'"><small>'+lab+'</small><b style="font-family:monospace">'+hm(x.s)+'–'+hm(end((k+n)%n))+'</b> '+x.n+tg(x.f)+'</div>'};
+ const old=el.querySelector('.lista'),sc=old?old.scrollTop:-1;
+ let h='<div class="aviso">HORÁRIO ESTIMADO — NÃO CONFIRMADO</div>';
+ h+=r(i-1,'PROGRAMA ANTERIOR','')+r(i,'<span style="color:#3f3">● AGORA NA TV</span> · '+c.n+' · '+S.ano+' · '+DIAS[S.dia],'agora')+r(i+1,'PRÓXIMO PROGRAMA','');
+ h+='<div class="card"><small>FONTE E DATA</small>Nenhuma grade histórica documentada foi incluída ainda: esta é uma estrutura estimada do KIT, sem data de grade consultada. Toque num programa para buscá-lo no YouTube.</div>';
+ h+='<div class="lista" id="lst">'+L.map((x,k)=>'<div class="'+(k===i?'at':'')+'" onclick="escolhe('+k+')"><b>'+hm(x.s)+'</b>'+x.n+tg(x.f)+(k===i?' ◄ AGORA':'')+'</div>').join('')+'</div>';
+ el.innerHTML=h;
+ const l=$('lst');if(sc>=0)l.scrollTop=sc;else{const a=l.querySelector('.at');if(a)l.scrollTop=a.offsetTop-60}
+}
+function escolhe(k){const L=slots(C[S.canal]);busca=L[k].n;abre('v')}
+
+// ====== VÍDEOS ======
+const fila=c=>(c.q||[]).concat(S.usr[c.id]||[]);
+const yq=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+function renderVideos(msg){
+ const c=C[S.canal],F=fila(c),nm=c.kit?c.n.replace('KIT · ',''):c.n;
+ let prog=busca;if(!prog&&!c.kit)prog=atual(c).L[atual(c).i].n;
+ let h='<div class="card"><b>'+c.n+'</b><br><small>Fila de reprodução deste canal</small>';
+ if(!F.length)h+='<div style="padding:6px 0">Nenhum vídeo verificado nesta emissora ainda. Use as buscas abaixo ou adicione um link do YouTube.</div>';
+ else h+='<div class="fila">'+F.map((e,k)=>'<div><span>'+(k===qi?'▶ ':'')+(e.t==='p'?'[playlist] ':'')+(e.tit||e.id)+'</span><button class="btn mini" onclick="vai('+k+')">▶</button>'+(k>=(c.q||[]).length?'<button class="btn mini" onclick="rem('+(k-(c.q||[]).length)+')">✕</button>':'')+'</div>').join('')+'</div>';
+ h+='<div style="display:flex;gap:6px;margin-top:6px"><button class="btn" style="flex:1" onclick="mov(-1)">⏮ ANTERIOR</button><button class="btn" style="flex:1" onclick="mov(1)">PRÓXIMO ⏭</button></div></div>';
+ h+='<div class="card"><small>BUSCAR NO YOUTUBE (abre em nova aba)</small>';
+ const B=[];if(prog)B.push(['🔎 '+prog,prog+' '+nm+' '+S.ano]),B.push(['Programa completo',prog+' '+nm+' programa completo']);
+ B.push(['Aberturas',nm+' abertura programas '+S.ano],['Comerciais',nm+' comerciais '+S.ano],['Chamadas e vinhetas',nm+' vinhetas chamadas programação '+S.ano]);
+ h+=B.map(b=>'<a class="btn" target="_blank" rel="noopener" href="'+yq(b[0].replace('🔎 ','')==b[0]?b[1]:b[1])+'">'+b[0]+'</a>').join('')+'</div>';
+ h+='<div class="card"><small>ADICIONAR VÍDEO OU PLAYLIST DESTE CANAL</small><input id="url" placeholder="Cole o link do YouTube"><input id="tit" placeholder="Título (opcional)"><button class="btn" onclick="add()">ADICIONAR</button><div style="margin-top:6px;color:#fd8">'+(msg||'')+'</div></div>';
+ $('pv').innerHTML=h;
+}
+function parse(u){let m;
+ if(m=u.match(/[?&]list=([\w-]{13,})/))return{t:'p',id:m[1]};
+ if(m=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/))return{t:'v',id:m[1]};
+ if(/^PL[\w-]{12,}$/.test(u))return{t:'p',id:u};
+ if(/^[\w-]{11}$/.test(u))return{t:'v',id:u};return null}
+function add(){const u=$('url').value.trim(),e=parse(u);if(!e){renderVideos('Link não reconhecido. Cole o endereço completo do YouTube.');return}
+ e.tit=$('tit').value.trim()||(e.t==='p'?'Playlist ':'Vídeo ')+e.id;const id=C[S.canal].id;(S.usr[id]=S.usr[id]||[]).push(e);salva();renderVideos('Adicionado.');if(ligada&&fila(C[S.canal]).length===1)toca()}
+function rem(k){const id=C[S.canal].id;S.usr[id].splice(k,1);salva();if(qi>=fila(C[S.canal]).length)qi=0;renderVideos();if(ligada)toca()}
+function vai(k){qi=k;if(ligada)toca();else mostraOSD('LIGUE A TV');renderVideos()}
+function mov(d){const F=fila(C[S.canal]);if(!F.length)return;const e=F[qi];
+ if(ligada&&pronto&&e.t==='p'){d>0?player.nextVideo():player.previousVideo();return}
+ qi=(qi+d+F.length)%F.length;if(ligada)toca();renderVideos()}
+
+// ====== PLAYER ======
+const tag=document.createElement('script');tag.src="https://www.youtube.com/iframe_api";tag.onerror=()=>mostraOSD('SEM CONEXÃO COM YOUTUBE');document.head.appendChild(tag);
+window.onYouTubeIframeAPIReady=()=>{
+ tela.insertAdjacentHTML('afterbegin','<div id="yt"></div>');
+ player=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{controls:0,disablekb:1,modestbranding:1,rel:0,playsinline:1},events:{
+  onReady:()=>{pronto=true;player.setVolume(S.vol);if(ligada)toca()},
+  onStateChange:e=>{if(e.data===0){const F=fila(C[S.canal]);if(F[qi]&&F[qi].t==='v'&&F.length>1)mov(1)}},
+  onError:()=>{mostraOSD('VÍDEO INDISPONÍVEL');const F=fila(C[S.canal]);if(F.length>1)setTimeout(()=>mov(1),2000);else{sem.style.display='flex';$('semt').innerHTML='VÍDEO INDISPONÍVEL<br>Use a busca na aba VÍDEOS'}}}});
+ const f=()=>{const i=tela.querySelector('iframe');if(i)i.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none';else setTimeout(f,300)};f();
+};
+function toca(){
+ const F=fila(C[S.canal]),e=F[qi];
+ $('semt').innerHTML='SEM VÍDEO VERIFICADO NESTE CANAL<br>Veja a aba VÍDEOS';
+ sem.style.display=e?'none':'flex';
+ if(!pronto)return;
+ if(!e){player.pauseVideo();return}
+ if(e.t==='p'){player.loadPlaylist({list:e.id,listType:'playlist',index:0});player.setShuffle(true)}else player.loadVideoById(e.id);
+ player.setVolume(S.vol);
+}
+
+// ====== TV ======
+function mostraChiado(ms){
+ const c=chiado,x=c.getContext('2d');c.width=160;c.height=120;c.style.display='block';
+ const t=setInterval(()=>{const d=x.createImageData(160,120);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0)},50);
+ setTimeout(()=>{clearInterval(t);c.style.display='none'},ms);
+}
+function mostraOSD(t){osd.innerHTML=t;osd.style.display='block';clearTimeout(mostraOSD.t);mostraOSD.t=setTimeout(()=>osd.style.display='none',2500)}
+function sintoniza(n){
+ S.canal=(n+C.length)%C.length;qi=0;busca=null;salva();
+ mostraChiado(700);
+ const c=C[S.canal];let o='CH '+(S.canal+1)+' - '+c.n;
+ if(!c.kit){const a=atual(c);o+='<br><span style="font-size:14px">'+a.L[a.i].n+'</span>'}
+ mostraOSD(o);
+ setTimeout(()=>{if(ligada)toca()},500);
+ renderGrade();renderVideos();
+}
+function liga(){
+ ligada=!ligada;tela.classList.remove('lig','des');void tela.offsetWidth;
+ led.classList.toggle('on',ligada);$('bPower').textContent=ligada?'DESL':'LIGA';
+ if(ligada){off.style.display='none';tela.classList.add('lig');sintoniza(S.canal)}
+ else{tela.classList.add('des');menu.style.display='none';if(pronto)player.pauseVideo();setTimeout(()=>{if(!ligada)off.style.display='block'},430)}
+}
+function vol(d){if(!ligada)return;S.vol=Math.max(0,Math.min(100,S.vol+d));salva();if(pronto)player.setVolume(S.vol);mostraOSD('VOLUME '+'|'.repeat(Math.round(S.vol/5)))}
+function abreMenu(){
+ if(!ligada)return;
+ if(menu.style.display==='flex'){menu.style.display='none';return}
+ menu.innerHTML='<h3>MENU - ESCOLHA O CANAL</h3>';
+ C.forEach((c,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'  '+c.n;if(i===S.canal)b.className='sel';b.onclick=()=>{menu.style.display='none';sintoniza(i)};menu.appendChild(b)});
+ menu.style.display='flex';
+}
+function abre(a){aba=a;$('pg').style.display=a==='g'?'block':'none';$('pv').style.display=a==='v'?'block':'none';$('aG').className=a==='g'?'sel':'';$('aV').className=a==='v'?'sel':'';if(a==='g')renderGrade();else renderVideos()}
+
+// ====== INICIALIZAÇÃO ======
+for(let a=1990;a<=2000;a++)$('selAno').add(new Option(a,a));
+DIAS.forEach((d,i)=>$('selDia').add(new Option(d,i)));
+$('selAno').value=S.ano;$('selDia').value=S.dia;
+$('selAno').onchange=e=>{S.ano=+e.target.value;salva();busca=null;renderGrade();if(aba==='v')renderVideos()};
+$('selDia').onchange=e=>{S.dia=+e.target.value;salva();busca=null;renderGrade();if(aba==='v')renderVideos()};
+$('bHora').onclick=()=>{manual=!manual;$('bHora').textContent=manual?'HORA MANUAL':'TEMPO REAL';$('hman').style.display=manual?'inline-block':'none';if(manual&&!$('hman').value)$('hman').value=hm(agora());tick()};
+$('hman').onchange=()=>{renderGrade()};
+$('aG').onclick=()=>abre('g');$('aV').onclick=()=>abre('v');
+$('bPower').onclick=liga;$('bVolMais').onclick=()=>vol(10);$('bVolMenos').onclick=()=>vol(-10);
+$('bCanalMais').onclick=()=>ligada&&sintoniza(S.canal+1);$('bCanalMenos').onclick=()=>ligada&&sintoniza(S.canal-1);
+$('bMenu').onclick=abreMenu;
+let ultMin=-1;
+function tick(){
+ const d=new Date(),pad=n=>String(n).padStart(2,'0');
+ $('relogio').textContent=manual?hm(agora())+':00':pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+ const m=agora();if(m!==ultMin){ultMin=m;renderGrade()}
+}
+setInterval(tick,1000);
+setInterval(()=>{if(ligada&&Math.random()<.5)mostraChiado(150)},25000);
+renderGrade();renderVideos();tick();
+</script>
+</body>
+</html>
